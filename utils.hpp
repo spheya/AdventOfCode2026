@@ -11,6 +11,7 @@
 #include <type_traits>
 #include <utility>
 #include <vector>
+#include <ranges>
 
 [[nodiscard]] inline std::string readFileContents(const std::filesystem::path& path) noexcept {
 	std::ifstream file(path, std::ios::ate | std::ios::binary);
@@ -24,31 +25,12 @@
 }
 
 template<typename Func>
-inline constexpr void tokenize(std::string_view str, std::string_view delim, Func&& func) noexcept {
-	std::string_view::size_type pos = 0;
-	while(true) {
-		std::string_view::size_type found = str.find(delim, pos);
-		if(found == std::string_view::npos) {
-			func(str.substr(pos));
-			break;
-		}
-		func(str.substr(pos, found - pos));
-		pos = found + delim.size();
-	}
-}
-
-[[nodiscard]] inline constexpr std::vector<std::string_view> tokenize(std::string_view str, std::string_view delim) noexcept {
-	std::vector<std::string_view> result;
-	tokenize(str, delim, [&](std::string_view&& view) { result.emplace_back(std::forward<std::string_view>(view)); });
-	return result;
-}
-
-template<typename Func>
-inline constexpr void splitLines(std::string_view str, Func&& func) noexcept {
-	tokenize(str, "\n", [&](std::string_view&& line) {
+inline constexpr void splitLines(std::string_view str, Func&& func) noexcept(std::is_nothrow_invocable_v<Func&, std::string_view>) {
+	for(const auto subrange : std::views::split(str, '\n')) {
+		std::string_view line(subrange.begin(), subrange.end());
 		if(!line.empty() && line.back() == '\r') line.remove_suffix(1);
 		func(std::forward<std::string_view>(line));
-	});
+	}
 }
 
 [[nodiscard]] inline constexpr std::vector<std::string_view> splitLines(std::string_view str) noexcept {

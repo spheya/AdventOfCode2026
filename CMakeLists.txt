@@ -5,5 +5,5 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_executable(08_space_image_format_a 08_space_image_format_a.cpp)
-add_executable(08_space_image_format_b 08_space_image_format_b.cpp)
+add_executable(01_dusty_shed_a 01_dusty_shed_a.cpp)
+add_executable(01_dusty_shed_b 01_dusty_shed_b.cpp)

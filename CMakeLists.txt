@@ -7,3 +7,5 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 
 add_executable(01_dusty_shed_a 01_dusty_shed_a.cpp)
 add_executable(01_dusty_shed_b 01_dusty_shed_b.cpp)
+add_executable(02_fulminating_farmland_a 02_fulminating_farmland_a.cpp)
+add_executable(02_fulminating_farmland_b 02_fulminating_farmland_b.cpp)

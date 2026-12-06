@@ -6,12 +6,13 @@
 #include <fstream>
 #include <functional>
 #include <iostream>
+#include <ranges>
 #include <string>
 #include <string_view>
 #include <type_traits>
 #include <utility>
 #include <vector>
-#include <ranges>
+
 
 [[nodiscard]] inline std::string readFileContents(const std::filesystem::path& path) noexcept {
 	std::ifstream file(path, std::ios::ate | std::ios::binary);
@@ -67,18 +68,18 @@ struct vec<T, 2> {
 	vec<T, 2>& operator-=(T scalar) noexcept { x -= scalar; y -= scalar; return *this; }
 	vec<T, 2>& operator*=(T scalar) noexcept { x *= scalar; y *= scalar; return *this; }
 	vec<T, 2>& operator/=(T scalar) noexcept { x /= scalar; y /= scalar; return *this; }
-	[[nodiscard]] vec<T, 2> operator+(vec<T, 2> rhs) const noexcept { return { .x = x + rhs.x, .y = y + rhs.y }; }
-	[[nodiscard]] vec<T, 2> operator-(vec<T, 2> rhs) const noexcept { return { .x = x - rhs.x, .y = y - rhs.y }; }
-	[[nodiscard]] vec<T, 2> operator*(vec<T, 2> rhs) const noexcept { return { .x = x * rhs.x, .y = y * rhs.y }; }
-	[[nodiscard]] vec<T, 2> operator/(vec<T, 2> rhs) const noexcept { return { .x = x / rhs.x, .y = y / rhs.y }; }
-	[[nodiscard]] vec<T, 2> operator+(T scalar) const noexcept { return { .x = x + scalar, .y = y + scalar }; }
-	[[nodiscard]] vec<T, 2> operator-(T scalar) const noexcept { return { .x = x - scalar, .y = y - scalar }; }
-	[[nodiscard]] vec<T, 2> operator*(T scalar) const noexcept { return { .x = x * scalar, .y = y * scalar }; }
-	[[nodiscard]] vec<T, 2> operator/(T scalar) const noexcept { return { .x = x / scalar, .y = y / scalar }; }
-	[[nodiscard]] friend vec<T, 2> operator+(T scalar, vec<T, 2> vec) noexcept { return { .x = scalar + vec.x, .y = scalar + vec.y }; }
-	[[nodiscard]] friend vec<T, 2> operator-(T scalar, vec<T, 2> vec) noexcept { return { .x = scalar - vec.x, .y = scalar - vec.y }; }
-	[[nodiscard]] friend vec<T, 2> operator*(T scalar, vec<T, 2> vec) noexcept { return { .x = scalar * vec.x, .y = scalar * vec.y }; }
-	[[nodiscard]] friend vec<T, 2> operator/(T scalar, vec<T, 2> vec) noexcept { return { .x = scalar / vec.x, .y = scalar / vec.y }; }
+	[[nodiscard]] vec<T, 2> operator+(vec<T, 2> rhs) const noexcept { return { x + rhs.x, y + rhs.y }; }
+	[[nodiscard]] vec<T, 2> operator-(vec<T, 2> rhs) const noexcept { return { x - rhs.x, y - rhs.y }; }
+	[[nodiscard]] vec<T, 2> operator*(vec<T, 2> rhs) const noexcept { return { x * rhs.x, y * rhs.y }; }
+	[[nodiscard]] vec<T, 2> operator/(vec<T, 2> rhs) const noexcept { return { x / rhs.x, y / rhs.y }; }
+	[[nodiscard]] vec<T, 2> operator+(T scalar) const noexcept { return { x + scalar, y + scalar }; }
+	[[nodiscard]] vec<T, 2> operator-(T scalar) const noexcept { return { x - scalar, y - scalar }; }
+	[[nodiscard]] vec<T, 2> operator*(T scalar) const noexcept { return { x * scalar, y * scalar }; }
+	[[nodiscard]] vec<T, 2> operator/(T scalar) const noexcept { return { x / scalar, y / scalar }; }
+	[[nodiscard]] friend vec<T, 2> operator+(T scalar, vec<T, 2> vec) noexcept { return { scalar + vec.x, scalar + vec.y }; }
+	[[nodiscard]] friend vec<T, 2> operator-(T scalar, vec<T, 2> vec) noexcept { return { scalar - vec.x, scalar - vec.y }; }
+	[[nodiscard]] friend vec<T, 2> operator*(T scalar, vec<T, 2> vec) noexcept { return { scalar * vec.x, scalar * vec.y }; }
+	[[nodiscard]] friend vec<T, 2> operator/(T scalar, vec<T, 2> vec) noexcept { return { scalar / vec.x, scalar / vec.y }; }
 	// clang-format on
 };
 
@@ -102,18 +103,18 @@ struct vec<T, 3> {
 	vec<T, 3>& operator-=(T scalar) noexcept { x -= scalar; y -= scalar; z -= scalar; return *this; }
 	vec<T, 3>& operator*=(T scalar) noexcept { x *= scalar; y *= scalar; z *= scalar; return *this; }
 	vec<T, 3>& operator/=(T scalar) noexcept { x /= scalar; y /= scalar; z /= scalar; return *this; }
-	[[nodiscard]] vec<T, 3> operator+(vec<T, 3> rhs) const noexcept { return { .x = x + rhs.x, .y = y + rhs.y, .z = z + rhs.z }; }
-	[[nodiscard]] vec<T, 3> operator-(vec<T, 3> rhs) const noexcept { return { .x = x - rhs.x, .y = y - rhs.y, .z = z - rhs.z }; }
-	[[nodiscard]] vec<T, 3> operator*(vec<T, 3> rhs) const noexcept { return { .x = x * rhs.x, .y = y * rhs.y, .z = z * rhs.z }; }
-	[[nodiscard]] vec<T, 3> operator/(vec<T, 3> rhs) const noexcept { return { .x = x / rhs.x, .y = y / rhs.y, .z = z / rhs.z }; }
-	[[nodiscard]] vec<T, 3> operator+(T scalar) const noexcept { return { .x = x + scalar, .y = y + scalar, .z = z + scalar }; }
-	[[nodiscard]] vec<T, 3> operator-(T scalar) const noexcept { return { .x = x - scalar, .y = y - scalar, .z = z - scalar }; }
-	[[nodiscard]] vec<T, 3> operator*(T scalar) const noexcept { return { .x = x * scalar, .y = y * scalar, .z = z * scalar }; }
-	[[nodiscard]] vec<T, 3> operator/(T scalar) const noexcept { return { .x = x / scalar, .y = y / scalar, .z = z / scalar }; }
-	[[nodiscard]] friend vec<T, 3> operator+(T scalar, vec<T, 3> vec) noexcept { return { .x = scalar + vec.x, .y = scalar + vec.y, .z = scalar + vec.z }; }
-	[[nodiscard]] friend vec<T, 3> operator-(T scalar, vec<T, 3> vec) noexcept { return { .x = scalar - vec.x, .y = scalar - vec.y, .z = scalar - vec.z }; }
-	[[nodiscard]] friend vec<T, 3> operator*(T scalar, vec<T, 3> vec) noexcept { return { .x = scalar * vec.x, .y = scalar * vec.y, .z = scalar * vec.z }; }
-	[[nodiscard]] friend vec<T, 3> operator/(T scalar, vec<T, 3> vec) noexcept { return { .x = scalar / vec.x, .y = scalar / vec.y, .z = scalar / vec.z }; }
+	[[nodiscard]] vec<T, 3> operator+(vec<T, 3> rhs) const noexcept { return { x + rhs.x, y + rhs.y, z + rhs.z }; }
+	[[nodiscard]] vec<T, 3> operator-(vec<T, 3> rhs) const noexcept { return { x - rhs.x, y - rhs.y, z - rhs.z }; }
+	[[nodiscard]] vec<T, 3> operator*(vec<T, 3> rhs) const noexcept { return { x * rhs.x, y * rhs.y, z * rhs.z }; }
+	[[nodiscard]] vec<T, 3> operator/(vec<T, 3> rhs) const noexcept { return { x / rhs.x, y / rhs.y, z / rhs.z }; }
+	[[nodiscard]] vec<T, 3> operator+(T scalar) const noexcept { return { x + scalar, y + scalar, z + scalar }; }
+	[[nodiscard]] vec<T, 3> operator-(T scalar) const noexcept { return { x - scalar, y - scalar, z - scalar }; }
+	[[nodiscard]] vec<T, 3> operator*(T scalar) const noexcept { return { x * scalar, y * scalar, z * scalar }; }
+	[[nodiscard]] vec<T, 3> operator/(T scalar) const noexcept { return { x / scalar, y / scalar, z / scalar }; }
+	[[nodiscard]] friend vec<T, 3> operator+(T scalar, vec<T, 3> vec) noexcept { return { scalar + vec.x, scalar + vec.y, scalar + vec.z }; }
+	[[nodiscard]] friend vec<T, 3> operator-(T scalar, vec<T, 3> vec) noexcept { return { scalar - vec.x, scalar - vec.y, scalar - vec.z }; }
+	[[nodiscard]] friend vec<T, 3> operator*(T scalar, vec<T, 3> vec) noexcept { return { scalar * vec.x, scalar * vec.y, scalar * vec.z }; }
+	[[nodiscard]] friend vec<T, 3> operator/(T scalar, vec<T, 3> vec) noexcept { return { scalar / vec.x, scalar / vec.y, scalar / vec.z }; }
 	// clang-format on
 };
 
@@ -287,7 +288,7 @@ public:
 	void print(std::string_view separator = "", bool doubleWidth = false) const {
 		for(size_t y = 0; y < m_height; ++y) {
 			for(size_t x = 0; x < m_width; ++x) {
-                if(doubleWidth) std::cout << m_data[x + y * m_width];
+				if(doubleWidth) std::cout << m_data[x + y * m_width];
 				std::cout << m_data[x + y * m_width] << separator;
 			}
 			std::cout << '\n';

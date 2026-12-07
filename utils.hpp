@@ -13,7 +13,6 @@
 #include <utility>
 #include <vector>
 
-
 [[nodiscard]] inline std::string readFileContents(const std::filesystem::path& path) noexcept {
 	std::ifstream file(path, std::ios::ate | std::ios::binary);
 	if(!file) return {};
@@ -301,6 +300,52 @@ private:
 	T* m_data = nullptr;
 	T m_fallback = {};
 };
+
+inline std::vector<double> gaussJordan(Grid<double> mat, std::vector<double> v) {
+	size_t row = 0;
+	std::vector<size_t> pivotCols;
+	pivotCols.reserve(std::min(mat.width(), mat.height()));
+
+	for(size_t col = 0; col < mat.width() && row < mat.height(); ++col) {
+		size_t bestRow = row;
+		double maxVal = std::abs(mat.at(col, row));
+		for(size_t i = row + 1; i < mat.height(); ++i) {
+			double val = std::abs(mat.at(col, i));
+			if(val > maxVal) {
+				maxVal = val;
+				bestRow = i;
+			}
+		}
+
+		if(maxVal < 1e-8) continue;
+		if(bestRow != row) {
+			for(size_t i = col; i < mat.width(); ++i) std::swap(mat.at(i, row), mat.at(i, bestRow));
+			std::swap(v[row], v[bestRow]);
+		}
+		double pivotVal = mat.at(col, row);
+		for(size_t i = col; i < mat.width(); ++i) mat.at(i, row) /= pivotVal;
+		v[row] /= pivotVal;
+
+		for(size_t i = 0; i < mat.height(); ++i) {
+			if(i == row) continue;
+			double factor = mat.at(col, i);
+			if(std::abs(factor) < 1e-8) continue;
+			mat.at(col, i) = 0.0;
+			for(size_t k = col + 1; k < mat.width(); ++k) mat.at(k, i) -= factor * mat.at(k, row);
+			v[i] -= factor * v[row];
+		}
+
+		pivotCols.push_back(col);
+		++row;
+	}
+
+	for(size_t i = row; i < mat.height(); ++i)
+		if(std::abs(v[i]) > 1e-8) return {};
+
+	std::vector<double> result(mat.width());
+	for(size_t i = 0; i < pivotCols.size(); ++i) result[pivotCols[i]] = v[i];
+	return result;
+}
 
 namespace std {
 
